@@ -1,0 +1,414 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2120 940" width="2120" height="940" font-family="Inter, DejaVu Sans, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs>
+<rect width="2120" height="940" fill="#fff"/>
+<text x="30" y="38" font-size="24" font-weight="700" fill="#222" text-anchor="start">SynerTox: multimodal drug-pair synergy and side-effect model</text>
+<text x="30" y="62" font-size="14" font-weight="400" fill="#777" text-anchor="start" font-style="italic">Work in progress. Vector sizes and MLP layer sizes are illustrative and will be tuned.</text>
+<rect x="1560" y="22" width="36" height="24" rx="6" fill="#fff" stroke="#555" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1608" y="40" font-size="14" font-weight="400" fill="#444" text-anchor="start">dashed outline = open design decision (source or model not yet chosen)</text>
+<rect x="30" y="100" width="600" height="120" rx="14" fill="#FBE3D2" stroke="#D9722B" stroke-width="2.5"/>
+<text x="46" y="122" font-size="15" font-weight="700" fill="#D9722B" text-anchor="start">Drug A and Drug B (both through the same encoders)</text>
+<rect x="46" y="136" width="190" height="70" rx="10" fill="#fff" stroke="#D9722B" stroke-width="1.8"/>
+<text x="141" y="166" font-size="13" font-weight="400" fill="#222" text-anchor="middle">SMILES of A and B</text>
+<text x="141" y="184" font-size="13" font-weight="400" fill="#222" text-anchor="middle">as molecular graphs</text>
+<line x1="238" y1="171" x2="272" y2="171" stroke="#D9722B" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="274" y="136" width="200" height="70" rx="10" fill="#fff" stroke="#D9722B" stroke-width="1.8"/>
+<text x="374" y="164" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Graph Attention Network</text>
+<text x="374" y="184" font-size="12" font-weight="400" fill="#444" text-anchor="middle">(shared weights for A and B)</text>
+<line x1="476" y1="171" x2="506" y2="171" stroke="#D9722B" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="524" y="130" font-size="12" font-weight="700" fill="#D9722B" text-anchor="middle">512-D</text>
+<rect x="510" y="136" width="28" height="70" fill="#E8955A" stroke="#D9722B" stroke-width="1.8"/>
+<line x1="510" y1="146" x2="538" y2="146" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="156" x2="538" y2="156" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="166" x2="538" y2="166" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="176" x2="538" y2="176" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="186" x2="538" y2="186" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="196" x2="538" y2="196" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="540" y1="171" x2="662" y2="171" stroke="#D9722B" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="664" y="144" width="84" height="54" rx="10" fill="#fff" stroke="#D9722B" stroke-width="1.8"/>
+<text x="706" y="166" font-size="12" font-weight="400" fill="#222" text-anchor="middle">Linear</text>
+<text x="706" y="182" font-size="12" font-weight="400" fill="#222" text-anchor="middle">to 256-D</text>
+<line x1="750" y1="171" x2="782" y2="171" stroke="#D9722B" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="784" y="136" width="30" height="70" fill="#E8955A" stroke="#D9722B" stroke-width="1.8"/>
+<line x1="784" y1="146" x2="814" y2="146" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="156" x2="814" y2="156" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="166" x2="814" y2="166" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="176" x2="814" y2="176" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="186" x2="814" y2="186" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="196" x2="814" y2="196" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<text x="799" y="130" font-size="13" font-weight="700" fill="#D9722B" text-anchor="middle">z<tspan baseline-shift="sub" font-size="10">gnn</tspan></text>
+<text x="799" y="219" font-size="12" font-weight="700" fill="#D9722B" text-anchor="middle">256-D</text>
+<rect x="30" y="240" width="600" height="120" rx="14" fill="#FFF3C4" stroke="#C99700" stroke-width="2.5"/>
+<text x="46" y="262" font-size="15" font-weight="700" fill="#C99700" text-anchor="start">Drug targets</text>
+<rect x="46" y="276" width="190" height="70" rx="10" fill="#fff" stroke="#C99700" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="141" y="306" font-size="13" font-weight="400" fill="#222" text-anchor="middle">protein sequences (FASTA)</text>
+<text x="141" y="324" font-size="13" font-weight="400" fill="#222" text-anchor="middle">target source: open</text>
+<line x1="238" y1="311" x2="272" y2="311" stroke="#C99700" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="274" y="276" width="200" height="70" rx="10" fill="#fff" stroke="#C99700" stroke-width="1.8"/>
+<text x="374" y="304" font-size="14" font-weight="700" fill="#222" text-anchor="middle">ESM-2 protein LM</text>
+<text x="374" y="324" font-size="12" font-weight="400" fill="#444" text-anchor="middle">(frozen, pooled over targets)</text>
+<line x1="476" y1="311" x2="506" y2="311" stroke="#C99700" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="524" y="270" font-size="12" font-weight="700" fill="#C99700" text-anchor="middle">1280-D</text>
+<rect x="510" y="276" width="28" height="70" fill="#F5B800" stroke="#C99700" stroke-width="1.8"/>
+<line x1="510" y1="286" x2="538" y2="286" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="296" x2="538" y2="296" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="306" x2="538" y2="306" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="316" x2="538" y2="316" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="326" x2="538" y2="326" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="336" x2="538" y2="336" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="540" y1="311" x2="662" y2="311" stroke="#C99700" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="664" y="284" width="84" height="54" rx="10" fill="#fff" stroke="#C99700" stroke-width="1.8"/>
+<text x="706" y="306" font-size="12" font-weight="400" fill="#222" text-anchor="middle">Linear</text>
+<text x="706" y="322" font-size="12" font-weight="400" fill="#222" text-anchor="middle">to 256-D</text>
+<line x1="750" y1="311" x2="782" y2="311" stroke="#C99700" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="784" y="276" width="30" height="70" fill="#F5B800" stroke="#C99700" stroke-width="1.8"/>
+<line x1="784" y1="286" x2="814" y2="286" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="296" x2="814" y2="296" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="306" x2="814" y2="306" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="316" x2="814" y2="316" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="326" x2="814" y2="326" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="336" x2="814" y2="336" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<text x="799" y="270" font-size="13" font-weight="700" fill="#C99700" text-anchor="middle">z<tspan baseline-shift="sub" font-size="10">plm</tspan></text>
+<text x="799" y="359" font-size="12" font-weight="700" fill="#C99700" text-anchor="middle">256-D</text>
+<rect x="30" y="380" width="600" height="120" rx="14" fill="#E9DDF8" stroke="#7A4BC2" stroke-width="2.5"/>
+<text x="46" y="402" font-size="15" font-weight="700" fill="#7A4BC2" text-anchor="start">Drug text</text>
+<rect x="46" y="416" width="190" height="70" rx="10" fill="#fff" stroke="#7A4BC2" stroke-width="1.8"/>
+<text x="141" y="446" font-size="13" font-weight="400" fill="#222" text-anchor="middle">public biomedical literature</text>
+<text x="141" y="464" font-size="13" font-weight="400" fill="#222" text-anchor="middle">about the drug</text>
+<line x1="238" y1="451" x2="272" y2="451" stroke="#7A4BC2" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="274" y="416" width="200" height="70" rx="10" fill="#fff" stroke="#7A4BC2" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="374" y="444" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Literature LLM encoder</text>
+<text x="374" y="464" font-size="12" font-weight="400" fill="#444" text-anchor="middle">(frozen; model: open)</text>
+<line x1="476" y1="451" x2="506" y2="451" stroke="#7A4BC2" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="524" y="410" font-size="12" font-weight="700" fill="#7A4BC2" text-anchor="middle">1024-D</text>
+<rect x="510" y="416" width="28" height="70" fill="#A47BE0" stroke="#7A4BC2" stroke-width="1.8"/>
+<line x1="510" y1="426" x2="538" y2="426" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="436" x2="538" y2="436" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="446" x2="538" y2="446" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="456" x2="538" y2="456" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="466" x2="538" y2="466" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="476" x2="538" y2="476" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="540" y1="451" x2="662" y2="451" stroke="#7A4BC2" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="664" y="424" width="84" height="54" rx="10" fill="#fff" stroke="#7A4BC2" stroke-width="1.8"/>
+<text x="706" y="446" font-size="12" font-weight="400" fill="#222" text-anchor="middle">Linear</text>
+<text x="706" y="462" font-size="12" font-weight="400" fill="#222" text-anchor="middle">to 256-D</text>
+<line x1="750" y1="451" x2="782" y2="451" stroke="#7A4BC2" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="784" y="416" width="30" height="70" fill="#A47BE0" stroke="#7A4BC2" stroke-width="1.8"/>
+<line x1="784" y1="426" x2="814" y2="426" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="436" x2="814" y2="436" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="446" x2="814" y2="446" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="456" x2="814" y2="456" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="466" x2="814" y2="466" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="476" x2="814" y2="476" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<text x="799" y="410" font-size="13" font-weight="700" fill="#7A4BC2" text-anchor="middle">z<tspan baseline-shift="sub" font-size="10">llm</tspan></text>
+<text x="799" y="499" font-size="12" font-weight="700" fill="#7A4BC2" text-anchor="middle">256-D</text>
+<rect x="30" y="560" width="600" height="120" rx="14" fill="#DCE8F8" stroke="#3A6CB5" stroke-width="2.5"/>
+<text x="46" y="582" font-size="15" font-weight="700" fill="#3A6CB5" text-anchor="start">Cancer cell line</text>
+<rect x="46" y="596" width="190" height="70" rx="10" fill="#fff" stroke="#3A6CB5" stroke-width="1.8"/>
+<text x="141" y="626" font-size="13" font-weight="400" fill="#222" text-anchor="middle">gene expression profile</text>
+<text x="141" y="644" font-size="13" font-weight="400" fill="#222" text-anchor="middle">O'Neil via TDC</text>
+<line x1="238" y1="631" x2="272" y2="631" stroke="#3A6CB5" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="274" y="596" width="200" height="70" rx="10" fill="#fff" stroke="#3A6CB5" stroke-width="1.8"/>
+<text x="374" y="624" font-size="14" font-weight="700" fill="#222" text-anchor="middle">MLP or autoencoder</text>
+<text x="374" y="644" font-size="12" font-weight="400" fill="#444" text-anchor="middle">(cell-line level, one per row)</text>
+<line x1="476" y1="631" x2="506" y2="631" stroke="#3A6CB5" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="524" y="590" font-size="12" font-weight="700" fill="#3A6CB5" text-anchor="middle">256-D</text>
+<rect x="510" y="596" width="28" height="70" fill="#6C9BDE" stroke="#3A6CB5" stroke-width="1.8"/>
+<line x1="510" y1="606" x2="538" y2="606" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="616" x2="538" y2="616" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="626" x2="538" y2="626" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="636" x2="538" y2="636" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="646" x2="538" y2="646" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="510" y1="656" x2="538" y2="656" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="540" y1="631" x2="662" y2="631" stroke="#3A6CB5" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="664" y="604" width="84" height="54" rx="10" fill="#fff" stroke="#3A6CB5" stroke-width="1.8"/>
+<text x="706" y="626" font-size="12" font-weight="400" fill="#222" text-anchor="middle">Linear</text>
+<text x="706" y="642" font-size="12" font-weight="400" fill="#222" text-anchor="middle">to 256-D</text>
+<line x1="750" y1="631" x2="782" y2="631" stroke="#3A6CB5" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="784" y="596" width="30" height="70" fill="#6C9BDE" stroke="#3A6CB5" stroke-width="1.8"/>
+<line x1="784" y1="606" x2="814" y2="606" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="616" x2="814" y2="616" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="626" x2="814" y2="626" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="636" x2="814" y2="636" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="646" x2="814" y2="646" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="784" y1="656" x2="814" y2="656" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<text x="799" y="590" font-size="13" font-weight="700" fill="#3A6CB5" text-anchor="middle">z<tspan baseline-shift="sub" font-size="10">cell</tspan></text>
+<text x="799" y="679" font-size="12" font-weight="700" fill="#3A6CB5" text-anchor="middle">256-D</text>
+<text x="917" y="180" font-size="13" font-weight="700" fill="#222" text-anchor="middle">Concatenate</text>
+<text x="917" y="197" font-size="12" font-weight="400" fill="#555" text-anchor="middle">per drug</text>
+<rect x="900" y="206" width="34" height="80" fill="#E8955A" stroke="#D9722B" stroke-width="1.8"/>
+<line x1="900" y1="216" x2="934" y2="216" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="226" x2="934" y2="226" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="236" x2="934" y2="236" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="246" x2="934" y2="246" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="256" x2="934" y2="256" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="266" x2="934" y2="266" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="276" x2="934" y2="276" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<rect x="900" y="286" width="34" height="80" fill="#F5B800" stroke="#C99700" stroke-width="1.8"/>
+<line x1="900" y1="296" x2="934" y2="296" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="306" x2="934" y2="306" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="316" x2="934" y2="316" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="326" x2="934" y2="326" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="336" x2="934" y2="336" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="346" x2="934" y2="346" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="356" x2="934" y2="356" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<rect x="900" y="366" width="34" height="80" fill="#A47BE0" stroke="#7A4BC2" stroke-width="1.8"/>
+<line x1="900" y1="376" x2="934" y2="376" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="386" x2="934" y2="386" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="396" x2="934" y2="396" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="406" x2="934" y2="406" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="416" x2="934" y2="416" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="426" x2="934" y2="426" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="900" y1="436" x2="934" y2="436" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<rect x="900" y="206" width="34" height="240" fill="none" stroke="#333" stroke-width="2.2"/>
+<text x="917" y="466" font-size="15" font-weight="700" fill="#222" text-anchor="middle">h</text>
+<text x="917" y="484" font-size="12" font-weight="700" fill="#222" text-anchor="middle">768-D</text>
+<text x="917" y="502" font-size="11" font-weight="400" fill="#555" text-anchor="middle">(for A, and for B)</text>
+<path d="M 816 171 L 860 171 L 860 246 L 898 246" fill="none" stroke="#D9722B" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M 816 311 L 898 326" fill="none" stroke="#C99700" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M 816 451 L 860 451 L 860 406 L 898 406" fill="none" stroke="#7A4BC2" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="980" y="245" width="170" height="160" rx="14" fill="#F4F4F4" stroke="#666" stroke-width="2.5"/>
+<text x="1065" y="272" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Symmetric pair</text>
+<text x="1065" y="290" font-size="14" font-weight="700" fill="#222" text-anchor="middle">pooling</text>
+<text x="1065" y="316" font-size="14" font-weight="400" fill="#222" text-anchor="middle">[ h_A + h_B ;</text>
+<text x="1065" y="336" font-size="14" font-weight="400" fill="#222" text-anchor="middle">h_A ⊙ h_B ]</text>
+<text x="1065" y="366" font-size="12" font-weight="400" fill="#555" text-anchor="middle">(A,B) = (B,A)</text>
+<text x="1065" y="382" font-size="12" font-weight="400" fill="#555" text-anchor="middle">by construction</text>
+<line x1="936" y1="326" x2="978" y2="326" stroke="#555" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1207" y="218" font-size="13" font-weight="700" fill="#222" text-anchor="middle">Pooled pair</text>
+<text x="1207" y="235" font-size="12" font-weight="700" fill="#222" text-anchor="middle">1536-D</text>
+<rect x="1192" y="245" width="30" height="80" fill="#9AA0A6" stroke="#666" stroke-width="1.8"/>
+<line x1="1192" y1="255" x2="1222" y2="255" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="265" x2="1222" y2="265" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="275" x2="1222" y2="275" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="285" x2="1222" y2="285" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="295" x2="1222" y2="295" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="305" x2="1222" y2="305" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="315" x2="1222" y2="315" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<rect x="1192" y="325" width="30" height="80" fill="#C3C7CB" stroke="#666" stroke-width="1.8"/>
+<line x1="1192" y1="335" x2="1222" y2="335" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="345" x2="1222" y2="345" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="355" x2="1222" y2="355" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="365" x2="1222" y2="365" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="375" x2="1222" y2="375" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="385" x2="1222" y2="385" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1192" y1="395" x2="1222" y2="395" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<rect x="1192" y="245" width="30" height="160" fill="none" stroke="#333" stroke-width="2.2"/>
+<text x="1207" y="424" font-size="11" font-weight="400" fill="#555" text-anchor="middle">sum | product</text>
+<line x1="1152" y1="326" x2="1190" y2="326" stroke="#555" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1305" y="102" font-size="12" font-weight="700" fill="#222" text-anchor="middle">1536-D</text>
+<rect x="1290" y="110" width="30" height="100" fill="#9AA0A6" stroke="#666" stroke-width="1.8"/>
+<line x1="1290" y1="120" x2="1320" y2="120" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="130" x2="1320" y2="130" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="140" x2="1320" y2="140" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="150" x2="1320" y2="150" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="160" x2="1320" y2="160" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="170" x2="1320" y2="170" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="180" x2="1320" y2="180" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="190" x2="1320" y2="190" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="200" x2="1320" y2="200" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<rect x="1290" y="110" width="30" height="100" fill="none" stroke="#333" stroke-width="2.2"/>
+<path d="M 1224 270 L 1256 270 L 1256 160 L 1288 160" fill="none" stroke="#3C8A4A" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1305" y="292" font-size="12" font-weight="700" fill="#222" text-anchor="middle">1792-D</text>
+<rect x="1290" y="300" width="30" height="100" fill="#9AA0A6" stroke="#666" stroke-width="1.8"/>
+<line x1="1290" y1="310" x2="1320" y2="310" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="320" x2="1320" y2="320" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="330" x2="1320" y2="330" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="340" x2="1320" y2="340" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="350" x2="1320" y2="350" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="360" x2="1320" y2="360" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="370" x2="1320" y2="370" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="380" x2="1320" y2="380" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="390" x2="1320" y2="390" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<rect x="1290" y="400" width="30" height="22" fill="#6C9BDE" stroke="#3A6CB5" stroke-width="1.8"/>
+<line x1="1290" y1="410" x2="1320" y2="410" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<line x1="1290" y1="420" x2="1320" y2="420" stroke="#fff" stroke-width="1.2" opacity="0.8"/>
+<rect x="1290" y="300" width="30" height="122" fill="none" stroke="#333" stroke-width="2.2"/>
+<text x="1305" y="440" font-size="11" font-weight="400" fill="#555" text-anchor="middle">pooled</text>
+<text x="1305" y="454" font-size="11" font-weight="400" fill="#3A6CB5" text-anchor="middle">+ z_cell</text>
+<path d="M 1224 380 L 1256 380 L 1256 350 L 1288 350" fill="none" stroke="#B24545" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M 816 631 L 1305 631 L 1305 466" fill="none" stroke="#3A6CB5" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="1060" y="621" font-size="12" font-weight="400" fill="#3A6CB5" text-anchor="middle">z_cell goes to the synergy head only</text>
+<rect x="1350" y="80" width="430" height="190" rx="14" fill="#EEF6EE" stroke="#3C8A4A" stroke-width="2.5"/>
+<text x="1565" y="104" font-size="15" font-weight="700" fill="#2F6F3B" text-anchor="middle">Toxicity head (feed-forward MLP)</text>
+<line x1="1395.0" y1="146.8" x2="1508.3333333333333" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="146.8" x2="1508.3333333333333" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="146.8" x2="1508.3333333333333" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="146.8" x2="1508.3333333333333" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="165.5" x2="1508.3333333333333" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="165.5" x2="1508.3333333333333" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="165.5" x2="1508.3333333333333" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="165.5" x2="1508.3333333333333" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="184.2" x2="1508.3333333333333" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="184.2" x2="1508.3333333333333" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="184.2" x2="1508.3333333333333" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="184.2" x2="1508.3333333333333" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="218.2" x2="1508.3333333333333" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="218.2" x2="1508.3333333333333" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="218.2" x2="1508.3333333333333" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="218.2" x2="1508.3333333333333" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="146.8" x2="1621.6666666666667" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="146.8" x2="1621.6666666666667" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="146.8" x2="1621.6666666666667" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="146.8" x2="1621.6666666666667" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="165.5" x2="1621.6666666666667" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="165.5" x2="1621.6666666666667" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="165.5" x2="1621.6666666666667" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="165.5" x2="1621.6666666666667" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="184.2" x2="1621.6666666666667" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="184.2" x2="1621.6666666666667" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="184.2" x2="1621.6666666666667" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="184.2" x2="1621.6666666666667" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="218.2" x2="1621.6666666666667" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="218.2" x2="1621.6666666666667" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="218.2" x2="1621.6666666666667" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1508.3333333333333" y1="218.2" x2="1621.6666666666667" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="146.8" x2="1735.0" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="146.8" x2="1735.0" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="146.8" x2="1735.0" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="146.8" x2="1735.0" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="165.5" x2="1735.0" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="165.5" x2="1735.0" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="165.5" x2="1735.0" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="165.5" x2="1735.0" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="184.2" x2="1735.0" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="184.2" x2="1735.0" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="184.2" x2="1735.0" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="184.2" x2="1735.0" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="218.2" x2="1735.0" y2="146.8" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="218.2" x2="1735.0" y2="165.5" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="218.2" x2="1735.0" y2="184.2" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1621.6666666666667" y1="218.2" x2="1735.0" y2="218.2" stroke="#bbb" stroke-width="0.8"/>
+<circle cx="1395.0" cy="146.8" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<circle cx="1395.0" cy="165.5" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1395.0" y="190.2" font-size="16" font-weight="700" fill="#666" text-anchor="middle">⋮</text>
+<circle cx="1395.0" cy="218.2" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1395.0" y="132" font-size="13" font-weight="700" fill="#3C8A4A" text-anchor="middle">1536</text>
+<circle cx="1508.3333333333333" cy="146.8" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<circle cx="1508.3333333333333" cy="165.5" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1508.3333333333333" y="190.2" font-size="16" font-weight="700" fill="#666" text-anchor="middle">⋮</text>
+<circle cx="1508.3333333333333" cy="218.2" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1508.3333333333333" y="132" font-size="13" font-weight="700" fill="#3C8A4A" text-anchor="middle">512</text>
+<circle cx="1621.6666666666667" cy="146.8" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<circle cx="1621.6666666666667" cy="165.5" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1621.6666666666667" y="190.2" font-size="16" font-weight="700" fill="#666" text-anchor="middle">⋮</text>
+<circle cx="1621.6666666666667" cy="218.2" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1621.6666666666667" y="132" font-size="13" font-weight="700" fill="#3C8A4A" text-anchor="middle">256</text>
+<circle cx="1735.0" cy="146.8" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<circle cx="1735.0" cy="165.5" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1735.0" y="190.2" font-size="16" font-weight="700" fill="#666" text-anchor="middle">⋮</text>
+<circle cx="1735.0" cy="218.2" r="8" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1735.0" y="132" font-size="13" font-weight="700" fill="#3C8A4A" text-anchor="middle">K</text>
+<text x="1565" y="246" font-size="12" font-weight="400" fill="#333" text-anchor="middle">Input: pooled pair (1536-D), no cell line</text>
+<text x="1565" y="262" font-size="12" font-weight="400" fill="#333" text-anchor="middle">Output: K side-effect logits</text>
+<rect x="1350" y="290" width="430" height="250" rx="14" fill="#FDEEEE" stroke="#B24545" stroke-width="2.5"/>
+<text x="1565" y="314" font-size="15" font-weight="700" fill="#8C2F2F" text-anchor="middle">Synergy head (feed-forward MLP)</text>
+<line x1="1395.0" y1="369.6" x2="1480.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="369.6" x2="1480.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="369.6" x2="1480.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="369.6" x2="1480.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="396.0" x2="1480.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="396.0" x2="1480.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="396.0" x2="1480.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="396.0" x2="1480.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="422.4" x2="1480.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="422.4" x2="1480.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="422.4" x2="1480.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="422.4" x2="1480.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="470.4" x2="1480.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="470.4" x2="1480.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="470.4" x2="1480.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1395.0" y1="470.4" x2="1480.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="369.6" x2="1565.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="369.6" x2="1565.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="369.6" x2="1565.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="369.6" x2="1565.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="396.0" x2="1565.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="396.0" x2="1565.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="396.0" x2="1565.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="396.0" x2="1565.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="422.4" x2="1565.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="422.4" x2="1565.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="422.4" x2="1565.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="422.4" x2="1565.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="470.4" x2="1565.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="470.4" x2="1565.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="470.4" x2="1565.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1480.0" y1="470.4" x2="1565.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="369.6" x2="1650.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="369.6" x2="1650.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="369.6" x2="1650.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="369.6" x2="1650.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="396.0" x2="1650.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="396.0" x2="1650.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="396.0" x2="1650.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="396.0" x2="1650.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="422.4" x2="1650.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="422.4" x2="1650.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="422.4" x2="1650.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="422.4" x2="1650.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="470.4" x2="1650.0" y2="369.6" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="470.4" x2="1650.0" y2="396.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="470.4" x2="1650.0" y2="422.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1565.0" y1="470.4" x2="1650.0" y2="470.4" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1650.0" y1="369.6" x2="1735.0" y2="420.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1650.0" y1="396.0" x2="1735.0" y2="420.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1650.0" y1="422.4" x2="1735.0" y2="420.0" stroke="#bbb" stroke-width="0.8"/>
+<line x1="1650.0" y1="470.4" x2="1735.0" y2="420.0" stroke="#bbb" stroke-width="0.8"/>
+<circle cx="1395.0" cy="369.6" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<circle cx="1395.0" cy="396.0" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1395.0" y="428.4" font-size="16" font-weight="700" fill="#666" text-anchor="middle">⋮</text>
+<circle cx="1395.0" cy="470.4" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1395.0" y="352" font-size="13" font-weight="700" fill="#B24545" text-anchor="middle">1792</text>
+<circle cx="1480.0" cy="369.6" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<circle cx="1480.0" cy="396.0" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1480.0" y="428.4" font-size="16" font-weight="700" fill="#666" text-anchor="middle">⋮</text>
+<circle cx="1480.0" cy="470.4" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1480.0" y="352" font-size="13" font-weight="700" fill="#B24545" text-anchor="middle">1024</text>
+<circle cx="1565.0" cy="369.6" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<circle cx="1565.0" cy="396.0" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1565.0" y="428.4" font-size="16" font-weight="700" fill="#666" text-anchor="middle">⋮</text>
+<circle cx="1565.0" cy="470.4" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1565.0" y="352" font-size="13" font-weight="700" fill="#B24545" text-anchor="middle">512</text>
+<circle cx="1650.0" cy="369.6" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<circle cx="1650.0" cy="396.0" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1650.0" y="428.4" font-size="16" font-weight="700" fill="#666" text-anchor="middle">⋮</text>
+<circle cx="1650.0" cy="470.4" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1650.0" y="352" font-size="13" font-weight="700" fill="#B24545" text-anchor="middle">64</text>
+<circle cx="1735.0" cy="420.0" r="8" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1735.0" y="352" font-size="13" font-weight="700" fill="#B24545" text-anchor="middle">1</text>
+<text x="1565" y="500" font-size="12" font-weight="400" fill="#333" text-anchor="middle">Input: pooled pair + cell-line embedding (1792-D)</text>
+<text x="1565" y="516" font-size="12" font-weight="400" fill="#333" text-anchor="middle">Output: one synergy score</text>
+<text x="1565" y="532" font-size="11" font-weight="400" fill="#777" text-anchor="middle" font-style="italic">hidden sizes are an example (e.g. 1792, 1024, 512, 64, 1)</text>
+<line x1="1322" y1="160" x2="1348" y2="160" stroke="#3C8A4A" stroke-width="2.2" marker-end="url(#a)"/>
+<line x1="1322" y1="360" x2="1348" y2="360" stroke="#B24545" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="1830" y="110" width="250" height="110" rx="14" fill="#fff" stroke="#3C8A4A" stroke-width="2"/>
+<text x="1955" y="138" font-size="13" font-weight="400" fill="#222" text-anchor="middle">Side-effect probabilities</text>
+<text x="1955" y="157" font-size="13" font-weight="400" fill="#222" text-anchor="middle">top-K UMLS codes</text>
+<text x="1955" y="176" font-size="13" font-weight="400" fill="#222" text-anchor="middle">(HODDI v2 labels)</text>
+<rect x="1830" y="340" width="250" height="110" rx="14" fill="#fff" stroke="#B24545" stroke-width="2"/>
+<text x="1955" y="368" font-size="13" font-weight="400" fill="#222" text-anchor="middle">Synergy score</text>
+<text x="1955" y="387" font-size="13" font-weight="400" fill="#222" text-anchor="middle">regression target</text>
+<text x="1955" y="406" font-size="13" font-weight="400" fill="#222" text-anchor="middle">(O'Neil via TDC)</text>
+<line x1="1782" y1="165" x2="1828" y2="165" stroke="#3C8A4A" stroke-width="2.2" marker-end="url(#a)"/>
+<line x1="1782" y1="395" x2="1828" y2="395" stroke="#B24545" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="1830" y="570" width="250" height="150" rx="14" fill="#fff" stroke="#444" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="1955" y="598" font-size="14" font-weight="700" fill="#222" text-anchor="middle">Calibration and uncertainty</text>
+<text x="1955" y="622" font-size="12" font-weight="400" fill="#222" text-anchor="middle">synergy: interval coverage</text>
+<text x="1955" y="639" font-size="12" font-weight="400" fill="#222" text-anchor="middle">toxicity: reliability, ECE</text>
+<text x="1955" y="656" font-size="12" font-weight="400" fill="#222" text-anchor="middle">ensembles or conformal</text>
+<text x="1955" y="673" font-size="12" font-weight="400" fill="#222" text-anchor="middle">(under distribution shift)</text>
+<path d="M 1955 222 L 1955 250 L 2105 250 L 2105 645 L 2082 645" fill="none" stroke="#444" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M 1955 452 L 1955 568" fill="none" stroke="#444" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="30" y="745" width="1000" height="170" rx="14" fill="#F7F7FA" stroke="#888" stroke-width="2"/>
+<text x="46" y="772" font-size="15" font-weight="700" fill="#222" text-anchor="start">Training: masked multi-task, shared drug encoders</text>
+<text x="46" y="800" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Synergy rows (O'Neil via TDC): loss on the synergy head only. Toxicity loss masked.</text>
+<text x="46" y="824" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Toxicity rows (HODDI v2 drug pairs per report): loss on the toxicity head only. Synergy loss masked.</text>
+<text x="46" y="848" font-size="13" font-weight="400" fill="#222" text-anchor="start">• No example carries both labels. Shared drug encoders are what couples the two tasks.</text>
+<text x="46" y="872" font-size="13" font-weight="400" fill="#222" text-anchor="start">• At inference the toxicity head is applied to O'Neil pairs. Pair overlap: 69 of 583 pairs have at least one co-report.</text>
+<rect x="1050" y="745" width="1040" height="170" rx="14" fill="#F7F7FA" stroke="#888" stroke-width="2"/>
+<text x="1066" y="772" font-size="15" font-weight="700" fill="#222" text-anchor="start">Evaluation hooks (see docs/EXPERIMENTS.md)</text>
+<text x="1066" y="800" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Splits: leave-pair-out, leave-drug-out, leave-cell-line-out, optional leave-tissue-out.</text>
+<text x="1066" y="824" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Full-factorial modality ablations with shuffled-embedding negative controls.</text>
+<text x="1066" y="848" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Baselines: pair mean, cell-line mean, gradient boosting on ECFP + expression PCA, plain MLP.</text>
+<text x="1066" y="872" font-size="13" font-weight="400" fill="#222" text-anchor="start">• Stratify error by Tanimoto similarity to the nearest training drug.</text>
+</svg>
