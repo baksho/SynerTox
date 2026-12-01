@@ -110,6 +110,18 @@ Since this is still **WIP**, training code does not exist yet.
 - Synergy (cell-line assay) and side effects (patient reports) measure different things. The shared encoder is a hypothesis to test, not an assumption.
 - O'Neil has 38 drugs, so leave-drug-out results will have wide intervals.
 
+## What this project is
+
+We **do not claim** it to be a new architecture. The building blocks (graph encoder, protein language model, text embedding, expression encoder, MLP heads) are standard, and multimodal synergy prediction already exists (see Related work).
+This project is an **evaluation-first study**. The contribution, is the way the question is asked and tested:
+1. **Leakage-controlled evaluation.** Leave-pair-out, leave-drug-out, leave-cell-line-out and optional leave-tissue-out splits, each checked by a disjointness test, with a random-triplet split kept only as an optimistic reference.
+2. **Modality ablations with negative controls.** Full-factorial ablations, where each real embedding must beat a shuffled version of itself to count as informative.
+3. **Calibration under distribution shift.** Reliability and ECE for toxicity, interval coverage for synergy, reported per split type.
+4. **Synergy and side effects from shared drug encoders.** The toxicity head sees no cell-line input and is trained on HODDI, then applied to O'Neil pairs. Only 69 of 583 pairs have co-reports, so this part is small-scale and will be reported that way.
+5. **Negative results are reported.**
+
+For each of Madrigal, SynergyX, SynCell and SynToxProfiler, we will record (a) the task and labels, (b) the modalities, (c) the evaluation splits, and (d) whether calibration is assessed and then state how SynerTox is diferent.
+
 ## Related work
 
 Positioning only, not a novelty claim. IDs below were recorded during a literature search and should be re-verified before use in any paper.
