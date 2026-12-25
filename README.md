@@ -34,15 +34,35 @@ Each drug is encoded by three frozen or trainable encoders (a graph attention ne
 
 **Not claimed:** a new architecture. The building blocks (graph encoder, protein language model, text embedding, expression encoder, MLP heads) are standard, and multimodal synergy prediction already exists (see [Related work](#related-work)).
 
-**What this project does:** it is an evaluation-first study. The contribution, if any, is in how the question is asked and tested. None of the following has been run yet, so each is a planned protocol, not a result.
+**What this project does:** it is an evaluation-first study that asks one question of two tasks at once. None of the following has been run yet, so each point is a planned protocol, not a result.
 
-1. **Leakage-controlled evaluation.** Leave-pair-out, leave-drug-out, leave-cell-line-out and optional leave-tissue-out splits, each checked by a disjointness test, with a random-triplet split kept only as an optimistic reference.
-2. **Modality ablations with negative controls.** Full-factorial ablations, where each real embedding must beat a shuffled version of itself to count as informative.
-3. **Calibration under distribution shift.** Reliability and ECE for toxicity, interval coverage for synergy, reported per split type.
-4. **Synergy and side effects from shared drug encoders.** The toxicity head sees no cell-line input and is trained on HODDI, then applied to O'Neil pairs. Only 69 of 583 pairs have co-reports, so this part is small-scale and will be reported that way.
-5. **Negative results are reported.**
+### What is shared with prior work (not claimed as new)
 
-**Differences from related papers (open):** to be filled in after reading each of Madrigal, SynergyX, SynCell and SynToxProfiler in full. For each, record (a) the task and labels, (b) the modalities, (c) the evaluation splits, and (d) whether calibration is assessed. Only then will this section state what differs. Until then, no claim of difference from those papers is made.
+- Drug-level and cell-line-level held-out splits. SynCell uses random-pair, drug-combination, cross-drug and cross-cell-line splits; Madrigal uses split-by-pairs and split-by-drugs variants (random, by target, by ATC class); SynergyX uses a random split and a leave-drug-combination-out split.
+- Stratifying error by similarity to the training drugs. Madrigal does this with Tanimoto similarity.
+- Ablating modalities. Madrigal ablates modality alignment and multimodal input.
+- FAERS-derived labels for combination safety. Madrigal trains on TWOSIDES, which is FAERS-derived.
+
+### What is different (as far as the four papers below show)
+
+1. **One model, two label sources.** Cell-line synergy (O'Neil) and FAERS-derived side effects (HODDI) are trained together from shared drug encoders. The toxicity head has no cell-line input. Madrigal predicts safety outcomes only, and uses synergy or efficacy data in downstream analyses; SynCell and SynergyX predict synergy only; SynToxProfiler scores measured dose-response data and does not predict. Only 69 of 583 O'Neil pairs have HODDI co-reports, so the transfer test (RQ3) is small-scale and will be reported that way.
+2. **Shuffled-embedding negative controls.** A modality counts as informative only if the real embedding beats a shuffled copy of itself on held-out data. I did not find this control in the four papers.
+3. **Calibration under each split type.** Reliability and ECE for toxicity, interval coverage for synergy, reported per split. I did not find a calibration analysis in the four papers. SynCell's discussion lists uncertainty quantification as future work.
+4. **Uncertainty over drugs and cell lines.** Confidence intervals come from resampling drugs and cell lines, not only seeds. SynCell reports mean and standard deviation over five seeds with paired t-tests across seeds.
+5. **Negative results are reported.** SynCell's own cross-drug result is a useful reference: with both drugs unseen, all methods it tested had AUROC of about 0.52 to 0.58, and SynCell matched the strongest baseline.
+
+This comparison rests on reading these four papers only. It is not a systematic review, and other papers may already do some of items 1 to 4.
+
+### How the four papers compare
+
+| Paper | Task and labels | Inputs | Splits | Calibration | Toxicity or side effects |
+|---|---|---|---|---|---|
+| Madrigal (Huang et al., arXiv 2503.02781) | Combination outcomes: 158 DrugBank outcomes and 795 TWOSIDES (FAERS) outcomes | Structure, pathway knowledge graph, cell-viability and transcriptomic perturbation data, aligned by contrastive learning; handles missing modalities | Split-by-pairs; split-by-drugs (random, targets, ATC) | None found | Yes, as the main task |
+| SynCell (Peng et al., arXiv 2511.17695) | Binary synergy from DrugCombDB (Loewe score, threshold 0.65), 65 drugs, 77 cell lines | ChemBERTa drug embeddings, DepMap expression, PPI and drug-target graph, disease text embeddings | Random-pair, drug-combination, cross-drug, cross-cell-line; 5 seeds | None found | No; says toxicity needs experimental follow-up |
+| SynergyX (Guo et al., Brief. Bioinform. 2024) | Regression of the S score on DrugComb v1.5 (330,917 combinations) | ESPF substructure tokens for drugs; six DepMap omics types for cell lines | Random 8:1:1; leave-drug-combination-out; cross-dataset checks on O'Neil, ALMANAC and others | None found | No |
+| SynToxProfiler (Ianevski et al., PLoS Comput Biol 2020) | Ranks measured drug pairs by synergy and by efficacy minus toxicity | Dose-response matrices in diseased and healthy control cells | Not applicable | Not applicable | Toxicity measured in control cells; not a predictive model |
+
+SynergyX's text did not mention leave-cell-line-out or leave-drug-out splits.
 
 ## Datasets
 
@@ -126,7 +146,7 @@ Since this is still **WIP**, training code does not exist yet.
 
 ## Related work
 
-Positioning only, not a novelty claim. All entries were checked in December 2026 against arXiv abstract pages, the publisher page (SynergyX), PubMed or search results, for title, authors and identifiers only. None has been checked against full text, which should be done before use in any paper.
+Positioning only, not a novelty claim. All entries were checked in December 2026 for title, authors and identifiers against arXiv abstract pages, the publisher page (SynergyX), PubMed or search results. For the four papers compared above, the task, inputs, splits, calibration and toxicity columns come from their full text: Madrigal and SynCell via the most relevant pages of the PDF (not every page), SynergyX and SynToxProfiler via the publisher and PubMed Central text. The HODDI, TDC, O'Neil, ESM-2 and GAT entries were not read beyond their abstract pages.
 
 - (Madrigal) Huang Y, Su X, Ullanat V, Moon I, Liang I, Clegg L, Olabode D, Johnson R, Ho N, Gibbs M, Gusev A, John B, Zitnik M. *Multimodal AI predicts clinical outcomes of drug combinations from preclinical data.* arXiv 2503.02781.
 - (SynergyX) Guo Y, Hu H, Chen W, Yin H, Wu J, Hsieh C-Y, He Q, Cao J. *SynergyX: a multi-modality mutual attention network for interpretable drug synergy prediction*. Briefings in Bioinformatics, Volume 25, Issue 2, March 2024. doi:10.1093/bib/bbae015.
