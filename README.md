@@ -30,6 +30,20 @@ A negative answer to any of these is an acceptable result.
 
 Each drug is encoded by three frozen or trainable encoders (a graph attention network on the SMILES graph, ESM-2 embeddings of its target proteins, a literature-LLM embedding of text about the drug), each projected to 256-D and concatenated into a per-drug vector `h`. The pair is pooled order-invariantly as `[h_A + h_B ; h_A ⊙ h_B]`, so `(A,B)` and `(B,A)` give identical outputs by construction. The **synergy head** sees the pooled pair plus the cell-line expression embedding. The **toxicity head** sees the pooled pair only, with no cell-line input. Both heads share the drug encoders and are trained jointly with masked losses, because no example carries both a synergy label and a toxicity label. Details: [`docs/DESIGN.md`](docs/DESIGN.md).
 
+## What this project is, and is not
+
+**Not claimed:** a new architecture. The building blocks (graph encoder, protein language model, text embedding, expression encoder, MLP heads) are standard, and multimodal synergy prediction already exists (see [Related work](#related-work)).
+
+**What this project does:** it is an evaluation-first study. The contribution, if any, is in how the question is asked and tested. None of the following has been run yet, so each is a planned protocol, not a result.
+
+1. **Leakage-controlled evaluation.** Leave-pair-out, leave-drug-out, leave-cell-line-out and optional leave-tissue-out splits, each checked by a disjointness test, with a random-triplet split kept only as an optimistic reference.
+2. **Modality ablations with negative controls.** Full-factorial ablations, where each real embedding must beat a shuffled version of itself to count as informative.
+3. **Calibration under distribution shift.** Reliability and ECE for toxicity, interval coverage for synergy, reported per split type.
+4. **Synergy and side effects from shared drug encoders.** The toxicity head sees no cell-line input and is trained on HODDI, then applied to O'Neil pairs. Only 69 of 583 pairs have co-reports, so this part is small-scale and will be reported that way.
+5. **Negative results are reported.**
+
+**Differences from related papers (open):** to be filled in after reading each of Madrigal, SynergyX, SynCell and SynToxProfiler in full. For each, record (a) the task and labels, (b) the modalities, (c) the evaluation splits, and (d) whether calibration is assessed. Only then will this section state what differs. Until then, no claim of difference from those papers is made.
+
 ## Datasets
 
 | Role | Dataset | Access | Status |
@@ -110,31 +124,19 @@ Since this is still **WIP**, training code does not exist yet.
 - Synergy (cell-line assay) and side effects (patient reports) measure different things. The shared encoder is a hypothesis to test, not an assumption.
 - O'Neil has 38 drugs, so leave-drug-out results will have wide intervals.
 
-## What this project is
-
-We **do not claim** it to be a new architecture. The building blocks (graph encoder, protein language model, text embedding, expression encoder, MLP heads) are standard, and multimodal synergy prediction already exists (see Related work).
-This project is an **evaluation-first study**. The contribution, is the way the question is asked and tested:
-1. **Leakage-controlled evaluation.** Leave-pair-out, leave-drug-out, leave-cell-line-out and optional leave-tissue-out splits, each checked by a disjointness test, with a random-triplet split kept only as an optimistic reference.
-2. **Modality ablations with negative controls.** Full-factorial ablations, where each real embedding must beat a shuffled version of itself to count as informative.
-3. **Calibration under distribution shift.** Reliability and ECE for toxicity, interval coverage for synergy, reported per split type.
-4. **Synergy and side effects from shared drug encoders.** The toxicity head sees no cell-line input and is trained on HODDI, then applied to O'Neil pairs. Only 69 of 583 pairs have co-reports, so this part is small-scale and will be reported that way.
-5. **Negative results are reported.**
-
-For each of Madrigal, SynergyX, SynCell and SynToxProfiler, we will record (a) the task and labels, (b) the modalities, (c) the evaluation splits, and (d) whether calibration is assessed and then state how SynerTox is diferent.
-
 ## Related work
 
-Positioning only, not a novelty claim. IDs below were recorded during a literature search and should be re-verified before use in any paper.
+Positioning only, not a novelty claim. All entries were checked in December 2026 against arXiv abstract pages, the publisher page (SynergyX), PubMed or search results, for title, authors and identifiers only. None has been checked against full text, which should be done before use in any paper.
 
 - (Madrigal) Huang Y, Su X, Ullanat V, Moon I, Liang I, Clegg L, Olabode D, Johnson R, Ho N, Gibbs M, Gusev A, John B, Zitnik M. *Multimodal AI predicts clinical outcomes of drug combinations from preclinical data.* arXiv 2503.02781.
-- (SynergyX) Yue Guo , Haitao Hu , Wenbo Chen , Hao Yin , Jian Wu , Chang-Yu Hsieh , Qiaojun He , Ji Cao. *SynergyX: a multi-modality mutual attention network for interpretable drug synergy prediction*. Briefings in Bioinformatics, Volume 25, Issue 2, March 2024. doi:10.1093/bib/bbae015.
-- (SynCell) Keqin Peng, Guangxin Su, Qinshan Shi, Shuai Gao, Ren Wang, Can Chen, Jun Wen. *SynCell: Contextualized Drug Synergy Prediction*. arXiv 2511.17695.
-- (SynToxProfiler) Aleksandr Ianevski, Sanna Timonen, Alexander Kononov, Tero Aittokallio, Anil K. Giri. *SynToxProfiler: An interactive analysis of drug combination synergy, toxicity and efficacy*. PLoS Computational Biology 2020. doi:10.1371/journal.pcbi.1007604. (Prioritises drug pairs by combined synergy, efficacy and toxicity from dose-response screens in healthy and diseased cells. It is a measurement-analysis tool, not a predictive model.)
+- (SynergyX) Guo Y, Hu H, Chen W, Yin H, Wu J, Hsieh C-Y, He Q, Cao J. *SynergyX: a multi-modality mutual attention network for interpretable drug synergy prediction*. Briefings in Bioinformatics, Volume 25, Issue 2, March 2024. doi:10.1093/bib/bbae015.
+- (SynCell) Peng K, Ye K, Liang H, Wang R, Gao S, Wang R, Chen C, Wen J. *SynCell: Contextualized Drug Synergy Prediction*. arXiv 2511.17695.
+- (SynToxProfiler) Ianevski A, Timonen S, Kononov A, Aittokallio T, Giri AK. *SynToxProfiler: An interactive analysis of drug combination synergy, toxicity and efficacy*. PLoS Computational Biology 2020. doi:10.1371/journal.pcbi.1007604. (Prioritises drug pairs by combined synergy, efficacy and toxicity from dose-response screens in healthy and diseased cells. It is a measurement-analysis tool, not a predictive model.)
 - (HODDI) Wang Z, Shi Y, Liu X, Chen C, Wen J, Wang R. *HODDI: A Dataset of High-Order Drug-Drug Interactions for Computational Pharmacovigilance*. arXiv:2502.06274.
 - (TDC) Huang K, Fu T, Gao W, Zhao Y, Roohani Y, Leskovec J, Coley CW, Xiao C, Sun J, Zitnik M. *Therapeutics Data Commons: Machine Learning Datasets and Tasks for Drug Discovery and Development*. arXiv:2102.09548.
-- O'Neil J, Benita Y, Feldman I, et al. *An Unbiased Oncology Compound Screen to Identify Novel Combination Strategies*. Molecular Cancer Therapeutics, 2016, 15(6): 1155-62. PubMed ID 26983881. doi:10.1158/1535-7163.MCT-15-0843. 
-- (ESM-2) Lin Z, Akin H, Rao R, Hie B, et al. *Evolutionary-scale prediction of atomic-level protein structure with a language model*. Science, 2023; 379(6637): 1123-1130. doi:10.1126/science.ade2574. 
-- (GAN) Veličković P, Cucurull G, Casanova A, Romero A, Liò P, Bengio Y. *Graph Attention Networks*. arXiv:1710.10903.
+- (O'Neil) O'Neil J, Benita Y, Feldman I, et al. *An Unbiased Oncology Compound Screen to Identify Novel Combination Strategies*. Molecular Cancer Therapeutics, 2016, 15(6): 1155-62. PubMed ID 26983881. doi:10.1158/1535-7163.MCT-15-0843.
+- (ESM-2) Lin Z, Akin H, Rao R, Hie B, et al. *Evolutionary-scale prediction of atomic-level protein structure with a language model*. Science, 2023; 379(6637): 1123-1130. doi:10.1126/science.ade2574.
+- (GAT) Veličković P, Cucurull G, Casanova A, Romero A, Liò P, Bengio Y. *Graph Attention Networks*. arXiv:1710.10903.
 
 ## License
 
