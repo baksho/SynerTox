@@ -1,6 +1,6 @@
 # Experiments
 
-Status: plan. No experiment has been run except the data audit. Every experiment below should be runnable from one command and regenerate its table.
+Status: plan. The only experiment run is the data audit. The Stage-1/2 harness (`scripts/run_baselines.py`) exists and passes tests on synthetic data; no real-data baseline numbers exist yet. Every experiment below should be runnable from one command and regenerate its table.
 
 ## 1. Splits (synergy)
 

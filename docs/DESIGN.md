@@ -1,6 +1,6 @@
 # Design
 
-Status: plan. Nothing here has been implemented except symmetric pooling (`src/synertox/pooling.py`). Dimensions are indicative. Open decisions are listed at the end.
+Status: plan. Implemented so far: symmetric pooling, drug ids, splits, metrics, non-neural baselines (tested on synthetic data only). The model described here does not exist yet. Dimensions are indicative. Open decisions are listed at the end.
 
 ## 1. Problem setting
 
