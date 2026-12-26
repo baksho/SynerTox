@@ -169,3 +169,51 @@ def audit_summary(data: SynergyData, expected=None) -> pd.DataFrame:
     return pd.DataFrame([{"quantity": k, "observed": v, "audit": expected.get(k),
                           "match": (v == expected[k]) if k in expected else None}
                          for k, v in obs.items()])
+
+
+# ---------------------------------------------------------------------------- raw-data cache
+def _tdc_download(name="oncopolypharmacology", data_dir="data", report_every=15):
+    """Download a TDC DrugSyn set, printing the size of `data_dir` while it runs (TDC itself
+    prints no progress). Runs the download in a thread so progress can be reported."""
+    import os
+    import threading
+    import time
+    from tdc.multi_pred import DrugSyn
+    box = {}
+
+    def work():
+        try:
+            box["raw"] = DrugSyn(name=name).get_data()
+        except BaseException as e:      # surfaced in the caller
+            box["err"] = e
+
+    def mb():
+        if not os.path.isdir(data_dir):
+            return 0.0
+        return sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(data_dir)
+                   for f in fs) / 1e6
+
+    th = threading.Thread(target=work, daemon=True)
+    th.start()
+    t0 = time.time()
+    while th.is_alive():
+        print(f"  downloading/loading {name}: {time.time() - t0:5.0f}s, {data_dir}/ = {mb():.0f} MB",
+              flush=True)
+        th.join(report_every)
+    if "err" in box:
+        raise box["err"]
+    return box["raw"]
+
+
+def load_oneil_raw(cache_dir, name="oncopolypharmacology", refresh=False):
+    """Raw TDC frame, cached as a pickle in `cache_dir` (e.g. on Google Drive).
+    First call downloads and saves; later calls (any session) just read the file."""
+    cache = Path(cache_dir) / f"{name}_raw.pkl"
+    if cache.exists() and not refresh:
+        print(f"loading cached {cache} ({cache.stat().st_size / 1e6:.0f} MB)")
+        return pd.read_pickle(cache)
+    raw = _tdc_download(name)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    raw.to_pickle(cache)
+    print(f"cached to {cache}")
+    return raw

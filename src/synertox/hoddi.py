@@ -66,3 +66,30 @@ def smiles_by_drug_id(canon_table: pd.DataFrame) -> dict:
         if not str(d).startswith("raw:"):
             out.setdefault(d, smi)
     return out
+
+
+def cached_hoddi(cache_dir):
+    """(positive_samples_dir, smiles_csv) from a previous `cache_hoddi`, or None."""
+    d = os.path.join(cache_dir, "hoddi")
+    pos, smi = os.path.join(d, "positive_samples"), os.path.join(d, "drug_smiles.csv")
+    if os.path.isdir(pos) and glob.glob(os.path.join(pos, "*.csv")) and os.path.isfile(smi):
+        return pos, smi
+    return None
+
+
+def cache_hoddi(positive_dir, smiles_csv, cache_dir):
+    """Copy the (already LFS-pulled) HODDI files the pipeline needs into `cache_dir`.
+    Refuses LFS pointer files, so a bad copy is never cached."""
+    import shutil
+    d = os.path.join(cache_dir, "hoddi")
+    pos = os.path.join(d, "positive_samples")
+    os.makedirs(pos, exist_ok=True)
+    srcs = sorted(glob.glob(os.path.join(positive_dir, "*.csv"))) + [smiles_csv]
+    for f in srcs:
+        with open(f, "rb") as fh:
+            if fh.read(40).startswith(b"version https://git-lfs"):
+                raise RuntimeError(f"{f} is a Git LFS pointer; run pull_lfs first")
+    for f in srcs[:-1]:
+        shutil.copy2(f, os.path.join(pos, os.path.basename(f)))
+    shutil.copy2(smiles_csv, os.path.join(d, "drug_smiles.csv"))
+    return cached_hoddi(cache_dir)

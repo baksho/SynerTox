@@ -70,3 +70,30 @@ def test_artifact_roundtrip_and_missing(tmp_path, syn):
     pd.testing.assert_frame_equal(back.rows, syn.rows)
     with pytest.raises(FileNotFoundError, match="previous stage"):
         artifacts.load(tmp_path, "nope.pkl")
+
+
+def test_oneil_cache_downloads_once(tmp_path, monkeypatch):
+    from synertox import data as D
+    calls = []
+    monkeypatch.setattr(D, "_tdc_download", lambda name: calls.append(name) or pd.DataFrame({"a": [1, 2]}))
+    a = D.load_oneil_raw(tmp_path / "raw")
+    b = D.load_oneil_raw(tmp_path / "raw")
+    assert len(calls) == 1 and a.equals(b)
+    D.load_oneil_raw(tmp_path / "raw", refresh=True)
+    assert len(calls) == 2
+
+
+def test_hoddi_cache_roundtrip_and_lfs_refusal(tmp_path):
+    from synertox.hoddi import cache_hoddi, cached_hoddi
+    src = tmp_path / "src"; src.mkdir()
+    (src / "a.csv").write_text("report_id,source,target,SE_label\n1,A,B,x\n")
+    smi = tmp_path / "s.csv"; smi.write_text("id,smiles\nDB1,CC\n")
+    cache = str(tmp_path / "cache")
+    assert cached_hoddi(cache) is None
+    pos, sm = cache_hoddi(str(src), str(smi), cache)
+    assert (tmp_path / "cache" / "hoddi" / "positive_samples" / "a.csv").exists()
+    assert cached_hoddi(cache) == (pos, sm)
+    (src / "b.csv").write_text("version https://git-lfs.github.com/spec/v1\noid sha256:0\n")
+    with pytest.raises(RuntimeError, match="LFS"):
+        cache_hoddi(str(src), str(smi), str(tmp_path / "cache2"))
+    assert cached_hoddi(str(tmp_path / "cache2")) is None
