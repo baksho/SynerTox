@@ -217,3 +217,54 @@ def load_oneil_raw(cache_dir, name="oncopolypharmacology", refresh=False):
     raw.to_pickle(cache)
     print(f"cached to {cache}")
     return raw
+
+
+# ---------------------------------------------------------------------------- PyTDC install
+_PIP_NAME = {"sklearn": "scikit-learn", "pkg_resources": "setuptools<81", "cv2": "opencv-python",
+             "yaml": "pyyaml", "dateutil": "python-dateutil", "PIL": "pillow"}
+
+
+def ensure_tdc(max_installs=12, _try_import=None, _pip=None):
+    """Make `from tdc.multi_pred import DrugSyn` importable.
+
+    PyTDC's normal install can fail on new Python versions, and `--no-deps` leaves its
+    dependencies out. This installs PyTDC without dependencies if needed, then installs each
+    module the import reports missing (checked in a clean Python 3.13 environment: setuptools<81
+    for pkg_resources, fuzzywuzzy, huggingface_hub, tiledbsoma, cellxgene_census, gget).
+    Returns the list of pip names it installed. Raises if the import still fails.
+    """
+    import re
+    import subprocess
+    import sys
+
+    def try_import():
+        import importlib
+        for m in [k for k in sys.modules if k == "tdc" or k.startswith("tdc.")]:
+            del sys.modules[m]
+        importlib.invalidate_caches()
+        importlib.import_module("tdc.multi_pred")
+
+    def pip(*args):
+        r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *args],
+                           capture_output=True, text=True)
+        return r.returncode == 0, (r.stdout + r.stderr)[-800:]
+
+    try_import = _try_import or try_import
+    pip = _pip or pip
+    installed = []
+    for _ in range(max_installs + 1):
+        try:
+            try_import()
+            return installed
+        except ModuleNotFoundError as e:
+            missing = (e.name or "").split(".")[0]
+            if missing == "tdc":
+                ok, out = pip("PyTDC", "--no-deps")
+                name = "PyTDC"
+            else:
+                name = _PIP_NAME.get(missing, missing)
+                ok, out = pip(name)
+            if not ok or not missing:
+                raise RuntimeError(f"pip install {name} failed:\n{out}") from e
+            installed.append(name)
+    raise RuntimeError(f"PyTDC still not importable after installing {installed}")

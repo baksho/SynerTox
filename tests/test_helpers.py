@@ -97,3 +97,37 @@ def test_hoddi_cache_roundtrip_and_lfs_refusal(tmp_path):
     with pytest.raises(RuntimeError, match="LFS"):
         cache_hoddi(str(src), str(smi), str(tmp_path / "cache2"))
     assert cached_hoddi(str(tmp_path / "cache2")) is None
+
+
+def test_ensure_tdc_installs_what_is_missing_in_order():
+    from synertox.data import ensure_tdc
+    needed = ["tdc", "pkg_resources", "fuzzywuzzy"]
+    state = {"have": set()}
+    log = []
+
+    def fake_import():
+        for m in needed:
+            if m not in state["have"]:
+                raise ModuleNotFoundError(f"No module named '{m}'", name=m)
+
+    def fake_pip(*a):
+        log.append(a)
+        pkg = {"PyTDC": "tdc", "setuptools<81": "pkg_resources", "fuzzywuzzy": "fuzzywuzzy"}[a[0]]
+        state["have"].add(pkg)
+        return True, ""
+
+    assert ensure_tdc(_try_import=fake_import, _pip=fake_pip) == ["PyTDC", "setuptools<81", "fuzzywuzzy"]
+    assert log[0] == ("PyTDC", "--no-deps")
+    assert ensure_tdc(_try_import=fake_import, _pip=fake_pip) == []           # already importable
+
+
+def test_ensure_tdc_reports_failed_install_and_gives_up():
+    from synertox.data import ensure_tdc
+
+    def always_missing():
+        raise ModuleNotFoundError("No module named 'zzz'", name="zzz")
+
+    with pytest.raises(RuntimeError, match="zzz"):
+        ensure_tdc(_try_import=always_missing, _pip=lambda *a: (False, "boom"))
+    with pytest.raises(RuntimeError, match="still not importable"):
+        ensure_tdc(max_installs=2, _try_import=always_missing, _pip=lambda *a: (True, ""))
