@@ -1,7 +1,7 @@
 # SynerTox
 
 > ### Work in progress
-> **This repository is at the planning and data-audit stage. No model has been trained and no results exist yet.** Everything below is a plan; numbers quoted come from the data audit in [`data/audit/`](data/audit). Items marked **open** are unresolved design decisions.
+> **Stages 0-2 of the plan are implemented; no model has been trained and no results on real data exist yet.** The data pipeline, split generators with leakage checks, metrics and non-neural baselines are coded and unit-tested, but only on *synthetic* data (the real files were not reachable from the development environment), so the real-data loaders are untested. Numbers quoted for the datasets come from the data audit in [`data/audit/`](data/audit). Items marked **open** are unresolved design decisions.
 
 **Overarching question.** *When a drug pair's synergy in cancer cells and its reported side effects are predicted from the same drug representations, which information (chemical structure, target-protein embeddings, literature text, cell-line expression) carries the signal, and how reliable are the predictions, including their uncertainty, when the pair, the drug or the cell line is new?*
 
@@ -99,8 +99,8 @@ Each stage ends with a go/no-go check. If a stage fails, backtrack rather than p
 | Stage | Goal | Exit criterion |
 |---|---|---|
 | 0. Data audit | Overlap and pair coverage between O'Neil and HODDI | **Done** (see above) |
-| 1. Data pipeline | Load O'Neil via TDC and HODDI; canonical drug IDs; split generators with leakage tests | Splits provably disjoint on the held-out axis; tests pass |
-| 2. Baselines | Pair mean, cell-line mean, gradient boosting, MLP on every split | Reference numbers on all splits, repeated seeds |
+| 1. Data pipeline | Load O'Neil via TDC and HODDI; canonical drug IDs; split generators with leakage tests | Splits provably disjoint on the held-out axis; tests pass. **Code and tests done on synthetic data; real-data loaders untested** |
+| 2. Baselines | Pair mean, cell-line mean, gradient boosting, MLP on every split | Reference numbers on all splits, repeated seeds. **Code and tests done; real reference numbers still to be produced (run on Colab)** |
 | 3. Synergy model | GAT + expression with symmetric pooling | Swap-invariance test passes; beats baselines on at least one split, or the negative result is recorded |
 | 4. Add modalities | ESM-2 targets and literature text, with ablations | Ablation table with negative controls |
 | 5. Toxicity head | Train on HODDI, evaluate on held-out HODDI drugs and on covered O'Neil pairs | Per-code AUROC/AUPR with CIs; honest report of sparsity |
@@ -121,23 +121,51 @@ SynerTox/
 │   └── figures/               architecture.svg / .png, generator script, original draft
 ├── data/audit/                small CSV outputs of the feasibility audit
 ├── scripts/data_audit/        overlap and pair-coverage scripts
-├── src/synertox/              package (only symmetric pooling exists so far)
+├── scripts/run_baselines.py   Stage-2 runner (--synthetic, or --oneil tdc)
+├── src/synertox/
+│   ├── pooling.py             symmetric pair pooling
+│   ├── ids.py                 SMILES -> canonical drug id (InChIKey)
+│   ├── data.py                O'Neil (TDC) and HODDI loaders, toxicity table
+│   ├── splits.py              split generators + leakage assertions
+│   ├── metrics.py             metrics (undefined = NaN) and bootstrap CIs
+│   ├── features.py            ECFP pair features, training-only expression PCA
+│   ├── hoddi.py               HODDI clone/discovery/LFS pull, DrugBank -> canonical id map
+│   ├── artifacts.py           hand-off of tables between stage notebooks
+│   ├── plots.py               serif-font summary figures
+│   ├── baselines.py           pair mean, cell-line mean, GBM, MLP; toxicity baselines
+│   ├── evaluate.py            baselines x splits x seeds -> tables
+│   └── synthetic.py           planted-signal stand-in data for tests
 ├── tests/
-├── configs/  notebooks/
+├── notebooks/                 one thin Colab notebook per stage (logic stays in src/)
+│   ├── 01_stage1_data_pipeline.ipynb
+│   └── 02_stage2_baselines.ipynb
+├── configs/
 └── .github/workflows/ci.yml
 ```
 
 ## Getting started
 
 ```bash
-pip install -e ".[dev]"
-pytest -q
+pip install -e ".[dev]"      # numpy, pandas, scikit-learn, scipy, rdkit, pytest
+pytest -q                    # about a minute; uses synthetic data only
+
+# Harness check on synthetic data (says nothing about drugs):
+python scripts/run_baselines.py --synthetic --out results_synthetic
+
+# Real data on Colab: open notebooks/01_stage1_data_pipeline.ipynb, then 02_stage2_baselines.ipynb
+# (untested on the real files - see Known limitations). Command-line equivalent:
+pip install PyTDC --no-deps && pip install -e ".[dev]"
+python scripts/run_baselines.py --oneil tdc --out results \
+    --hoddi_dir <HODDI positive_samples folder> --drugbank_smiles <DrugBankID2SMILES csv>
 ```
 
-Since this is still **WIP**, training code does not exist yet.
+Neural models do not exist yet.
 
 ## Known limitations
 
+- Stages 1-2 were tested only on synthetic data. `load_oneil_tdc` and the HODDI file-format assumptions (column names, the DrugBank-to-SMILES table) have not been run on the real files; the loaders print the real column names if they disagree.
+- Baseline uncertainty: bootstrap intervals resample the held-out axis of each split (drugs, cell lines, tissues or pairs; rows for the random split), not drugs and cell lines jointly.
+- The toxicity baselines use a closed-world label (a code never reported for an observed pair counts as 0); this is a design choice, not a fact about the drugs.
 - HODDI is built from spontaneous adverse-event reports: not causal, confounded by indication, and not a measure of incidence.
 - The `serious` flag in HODDI is almost always positive (about 91% in the covered pairs) and its meaning is not verified, so it is not used as a label.
 - 23.8% of HODDI drugs have no usable SMILES, which limits the structure encoder on the toxicity side.
