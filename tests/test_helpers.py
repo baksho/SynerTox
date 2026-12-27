@@ -131,3 +131,34 @@ def test_ensure_tdc_reports_failed_install_and_gives_up():
         ensure_tdc(_try_import=always_missing, _pip=lambda *a: (False, "boom"))
     with pytest.raises(RuntimeError, match="still not importable"):
         ensure_tdc(max_installs=2, _try_import=always_missing, _pip=lambda *a: (True, ""))
+
+
+def test_html_download_is_detected_removed_and_explained(tmp_path, monkeypatch):
+    import sys
+    import types
+    from synertox import data as D
+    d = tmp_path / "data"; d.mkdir()
+    (d / "oncopolypharmacology.pkl").write_bytes(b"<html><body>Rate limit exceeded</body></html>")
+    (d / "ok.bin").write_bytes(b"\x80\x04binary")
+
+    class FakeDrugSyn:
+        def __init__(self, name):
+            raise ValueError("invalid load key, '<'.")
+    mod = types.ModuleType("tdc.multi_pred"); mod.DrugSyn = FakeDrugSyn
+    monkeypatch.setitem(sys.modules, "tdc", types.ModuleType("tdc"))
+    monkeypatch.setitem(sys.modules, "tdc.multi_pred", mod)
+    with pytest.raises(RuntimeError, match="Rate limit exceeded") as ei:
+        D._tdc_download("oncopolypharmacology", data_dir=str(d), report_every=0.01)
+    assert "datafile/4167358" in str(ei.value) and "own browser" in str(ei.value)
+    assert not (d / "oncopolypharmacology.pkl").exists() and (d / "ok.bin").exists()
+    with pytest.raises(ValueError):                       # no HTML left: original error is raised
+        D._tdc_download("oncopolypharmacology", data_dir=str(d), report_every=0.01)
+
+
+def test_manual_file_is_picked_up_and_cached(tmp_path, monkeypatch):
+    from synertox import data as D
+    pd.DataFrame({"a": [1, 2, 3]}).to_pickle(tmp_path / "oncopolypharmacology.pkl")
+    monkeypatch.setattr(D, "_tdc_download", lambda name: 1 / 0)       # must not be called
+    raw = D.load_oneil_raw(tmp_path)
+    assert len(raw) == 3 and (tmp_path / "oncopolypharmacology_raw.pkl").exists()
+    assert len(D.load_oneil_raw(tmp_path)) == 3                       # second call: from the cache

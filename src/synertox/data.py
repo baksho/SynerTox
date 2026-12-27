@@ -172,6 +172,10 @@ def audit_summary(data: SynergyData, expected=None) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------- raw-data cache
+# Dataverse file id used by PyTDC 1.1.15 for this dataset (tdc/metadata.py), for the manual route.
+TDC_FILE_IDS = {"oncopolypharmacology": 4167358}
+
+
 def _tdc_download(name="oncopolypharmacology", data_dir="data", report_every=15):
     """Download a TDC DrugSyn set, printing the size of `data_dir` while it runs (TDC itself
     prints no progress). Runs the download in a thread so progress can be reported."""
@@ -201,14 +205,50 @@ def _tdc_download(name="oncopolypharmacology", data_dir="data", report_every=15)
               flush=True)
         th.join(report_every)
     if "err" in box:
+        bad = _remove_html_downloads(data_dir)
+        if bad:
+            raise RuntimeError(
+                "TDC saved an HTML page instead of the dataset (the data host answered with an "
+                "error or a block page), so the download failed. Removed the bad file(s) so a "
+                "retry downloads again. What the server sent:\n" + "\n".join(
+                    f"  {f}: {text!r}" for f, text in bad) +
+                "\nIf it keeps failing: open https://dataverse.harvard.edu/api/access/datafile/"
+                f"{TDC_FILE_IDS.get(name, '<id>')} in your own browser, save the file as "
+                f"'{name}.pkl' into your raw-data folder on Drive, and re-run; it is then loaded "
+                "from there.") from box["err"]
         raise box["err"]
     return box["raw"]
+
+
+def _remove_html_downloads(data_dir, max_bytes=100_000):
+    """Delete small files in `data_dir` that start like HTML; return [(path, first 300 chars)]."""
+    import os
+    out = []
+    if not os.path.isdir(data_dir):
+        return out
+    for r, _, fs in os.walk(data_dir):
+        for f in fs:
+            path = os.path.join(r, f)
+            if os.path.getsize(path) > max_bytes:
+                continue
+            with open(path, "rb") as fh:
+                head = fh.read(300)
+            if head.lstrip()[:1] == b"<":
+                out.append((path, head.decode("utf-8", "replace")))
+                os.remove(path)
+    return out
 
 
 def load_oneil_raw(cache_dir, name="oncopolypharmacology", refresh=False):
     """Raw TDC frame, cached as a pickle in `cache_dir` (e.g. on Google Drive).
     First call downloads and saves; later calls (any session) just read the file."""
     cache = Path(cache_dir) / f"{name}_raw.pkl"
+    manual = Path(cache_dir) / f"{name}.pkl"     # TDC's own file, if you downloaded it yourself
+    if manual.exists() and not cache.exists() and not refresh:
+        print(f"loading manually placed file {manual}")
+        raw = pd.read_pickle(manual)
+        raw.to_pickle(cache)
+        return raw
     if cache.exists() and not refresh:
         print(f"loading cached {cache} ({cache.stat().st_size / 1e6:.0f} MB)")
         return pd.read_pickle(cache)
